@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the Dynatrace security guide PDFs (es/en/pt) from content/*.md.
 
-Usage: python3 build/build.py [es en pt]
+Usage: python3 build/build.py [sdr] [es en pt]
+  "sdr" builds the short, value-focused edition from content/sdr/ (screenshots/sdr/).
 Screenshots: put screenshots/NN-anything.png and they replace the placeholders.
 """
 import base64, glob, html, re, sys
@@ -10,6 +11,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 OUT = ROOT / "build"
+EDITION = "sdr" if "sdr" in sys.argv[1:] else "full"
+CONTENT = ROOT / "content" / ("sdr" if EDITION == "sdr" else "")
+SHOTS = ROOT / "screenshots" / ("sdr" if EDITION == "sdr" else "")
 
 TITLE_LABELS = {"Titular", "Título", "Headline", "Title"}
 SUB_LABELS = {"Subtítulo", "Subtitle"}
@@ -44,7 +48,7 @@ def inline(text):
 
 # ---------------------------------------------------------------- parsing
 def parse(lang):
-    text = (ROOT / "content" / f"{lang}.md").read_text(encoding="utf-8")
+    text = (CONTENT / f"{lang}.md").read_text(encoding="utf-8")
     parts = re.split(r"\n---\n", text)
     footer, pages = [], []
     for part in parts:
@@ -152,12 +156,12 @@ def render_shot(num, lang, hints):
         src = "es" if lang == "es" else "en"
         figs = []
         for i in (1, 2):
-            p = ROOT / "screenshots" / f"12-{i}-{src}.png"
+            p = SHOTS / f"12-{i}-{src}.png"
             if p.exists():
                 figs.append(f'<figure class="shot"><img src="{b64(str(p), "image/png")}" alt=""></figure>')
         if figs:
             return "".join(figs)
-    found = sorted(glob.glob(str(ROOT / "screenshots" / f"{num}.{lang}.*"))) or sorted(glob.glob(str(ROOT / "screenshots" / f"{num}[-_.]*")))
+    found = sorted(glob.glob(str(SHOTS / f"{num}.{lang}.*"))) or sorted(glob.glob(str(SHOTS / f"{num}[-_.]*")))
     found = [x for x in found if not re.search(r"/\d+\.(es|en|pt)\.", x) or f".{lang}." in x]
     if found:
         ext = Path(found[0]).suffix.lower().lstrip(".")
@@ -251,14 +255,17 @@ def render_page(pg, lang, footer, total, hints, assets):
     shots_html = ""
     if shots:
         cls = {1: "one", 2: "two", 3: "three"}.get(len(shots), "many")
-        if any("dense" in x for x in h) and len(shots) == 2:
-            cls = "two row"
-        if n == 5 and len(shots) == 3:
-            cls = "three p5"
-        if n == 10:
-            cls = "two row nat"
-        if n in (6, 7, 8, 11):
+        if EDITION == "sdr":
             cls += " nat"
+        else:
+            if any("dense" in x for x in h) and len(shots) == 2:
+                cls = "two row"
+            if n == 5 and len(shots) == 3:
+                cls = "three p5"
+            if n == 10:
+                cls = "two row nat"
+            if n in (6, 7, 8, 11):
+                cls += " nat"
         shots_html = f'<div class="shots {cls}">' + "".join(render_shot(s, lang, hints) for s in shots) + "</div>"
     closing = f'<div class="closing" style="background-image:url({assets["bg_cover"]})"><div class="cl">{assets["logo_white"]}</div></div>' if n == total else ""
     num = f"{n:02d}"
@@ -458,7 +465,7 @@ def build(lang):
     total = len(pages)
     body = "".join(render_page(p, lang, footer, total, hints, assets) for p in pages)
     doc = f'<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><title>Dynatrace Security Guide ({lang})</title><style>{font_css()}{CSS}</style></head><body>{body}</body></html>'
-    out_html = OUT / f"guia-seguridad-{lang}.html"
+    out_html = OUT / (f"guia-sdr-{lang}.html" if EDITION == "sdr" else f"guia-seguridad-{lang}.html")
     out_html.write_text(doc, encoding="utf-8")
     return out_html
 
@@ -487,5 +494,5 @@ def to_pdf(html_files):
 
 
 if __name__ == "__main__":
-    langs = sys.argv[1:] or ["es", "en", "pt"]
+    langs = [a for a in sys.argv[1:] if a in ("es", "en", "pt")] or ["es", "en", "pt"]
     to_pdf([build(l) for l in langs])

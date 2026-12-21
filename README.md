@@ -19,12 +19,24 @@ Guía PDF de 12 páginas para clientes técnicos: cómo usar Dynatrace para dete
 | 11 | Del finding a la acción: Workflows, Notebooks, Dashboards y plan de 30 días |
 | 12 | Más información |
 
+## Edición SDR (captación)
+Versión corta de 6 páginas, centrada en valor y sin pasos de configuración, pensada para compartir con prospects o en redes. Usa solo capturas sin IPs ni hostnames (`screenshots/sdr/`) y un pie de página reducido.
+
+`build/guia-sdr-es.pdf`, `build/guia-sdr-en.pdf`, `build/guia-sdr-pt.pdf`
+
+```bash
+python3 build/assist_cards.py       # tarjetas de preguntas de Assist (screenshots/sdr/05.<lang>.png)
+python3 build/build.py sdr          # edición SDR, los tres idiomas
+```
+Contenido en `content/sdr/<idioma>.md`; textos de apoyo (post de LinkedIn y mensaje corto) en `content/sdr/social-copy.md`. Antes de publicar en redes, validar con marketing.
+
 ## Estructura
 ```
-content/            Contenido por idioma (es.md, en.md, pt.md) + índice de capturas y lista de verificación
+content/            Contenido por idioma (content/sdr/ = edición SDR) (es.md, en.md, pt.md) + índice de capturas y lista de verificación
 screenshots/        Capturas recortadas que se incrustan (originals/ = sin recortar)
 assets/             Fuentes DTFlow, logos y fondos (de la skill dt-slides)
 build/build.py      Genera HTML y PDF de los 3 idiomas
+build/assist_cards.py Genera las tarjetas de preguntas de Assist (edición SDR)
 build/infographic.py Genera la infografía del Dynatrace Security Score (screenshots/03.<lang>.png)
 ```
 
