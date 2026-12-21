@@ -1,20 +1,22 @@
-# Índice de capturas (14)
+# Screenshot index (14)
 
-Formato: PNG, tema claro, tenant de demo sin datos de clientes. Nombre: `NN.png` (o `NN-xxx.png`) en `screenshots/`. Si existe una versión por idioma (`NN.<es|en|pt>.png`) tiene prioridad. Los originales sin recortar están en `screenshots/originals/`.
+Format: PNG, light theme, demo tenant with no customer data. File name: `NN.png` (or `NN-xxx.png`) in `screenshots/`. A per-language version (`NN.<es|en|pt>.png`) takes precedence. Uncropped originals are in `screenshots/originals/`.
 
-| # | Página | Qué muestra | Estado |
-|---|--------|-------------|--------|
+| # | Page | What it shows | Status |
+|---|------|---------------|--------|
 | 01 | P4 | Settings → Analyze and alert → Application security → Vulnerability analytics | ✅ |
-| 02 | P4 | App **Vulnerabilities**: priorización con detalle | ✅ |
-| 03 | P5 | Infografía del Dynatrace Security Score (`build/infographic.py`, una por idioma) | 🛠 generada |
-| 04 | P5 | Detalle de una vulnerabilidad con el Dynatrace Assessment | ✅ |
+| 02 | P4 | **Vulnerabilities** app: prioritization with detail | ✅ |
+| 03 | P5 | Dynatrace Security Score infographic (`build/infographic.py`, one per language) | 🛠 generated |
+| 04 | P5 | Vulnerability detail with the Dynatrace Assessment | ✅ |
 | 05 | P5 | **Security Advisor** (Top recommended third-party fixes) | ✅ |
-| 06 | P6 | Settings → … → Application protection (RAP, reglas en Monitor) | ✅ |
-| 07 | P7 | App **Threats & Exploits**: detection findings | ✅ |
-| 08 | P7 | Detalle de un finding (actor, affected object, related entities) | ✅ |
-| 09 | — | (descartada: DynaKube con KSPM) | ➖ |
-| 10 | P8 | App **Security Posture Management**: Overview por estándar | ✅ |
-| 11 | P8 | Assessment results: regla fallida y recursos evaluados | ✅ |
-| 12 | P10 | **Dynatrace Assist**: dos conversaciones lado a lado (`12-1-<lang>.png`, `12-2-<lang>.png`; PT reutiliza las de EN) | ✅ |
-| 13 | P11 | Workflow: plantilla *Security Association Agent* | ✅ |
-| 14 | P11 | Dashboard *Vulnerability risk exposure* (Ready-made) | ✅ |
+| 06 | P6 | Settings → … → Application protection (RAP, rules in Monitor) | ✅ |
+| 07 | P7 | **Threats & Exploits** app: detection findings | ✅ |
+| 08 | P7 | Finding detail (actor, affected object, related entities) | ✅ |
+| 09 | — | (dropped: DynaKube with KSPM) | ➖ |
+| 10 | P8 | **Security Posture Management** app: Overview by standard | ✅ |
+| 11 | P8 | Assessment results: failed rule and assessed resources | ✅ |
+| 12 | P10 | **Dynatrace Assist**: two conversations side by side (`12-1-<lang>.png`, `12-2-<lang>.png`; PT reuses the EN ones) | ✅ |
+| 13 | P11 | Workflow: *Security Association Agent* template | ✅ |
+| 14 | P11 | *Vulnerability risk exposure* dashboard (Ready-made) | ✅ |
+
+The SDR edition uses its own set in `screenshots/sdr/` (01 infographic, 02 prioritization, 03 detection findings chart, 04 posture overview, 05 Assist prompt cards), chosen so they contain no IPs or internal hostnames.

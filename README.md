@@ -1,68 +1,69 @@
-# Guía de seguridad con Dynatrace (ES · EN · PT)
+# Dynatrace Security Guide (ES · EN · PT)
 
-Guía PDF de 12 páginas para clientes técnicos: cómo usar Dynatrace para detectar vulnerabilidades (RVA), bloquear ataques (RAP), revisar la postura de Kubernetes (Security Posture Management / KSPM) y analizar riesgos con Dynatrace Assist. Tema claro, formato Dynatrace Corporate 2026 y disclaimers de consumo DPS y de «documento no oficial» en cada página.
+A 12-page PDF guide for technical customers on using Dynatrace for security: detecting vulnerabilities (RVA), blocking attacks (RAP), reviewing Kubernetes posture (Security Posture Management / KSPM) and analyzing risk with Dynatrace Assist. Light theme, Dynatrace Corporate 2026 look and feel, and a DPS consumption disclaimer plus an "unofficial document" disclaimer on every page.
 
-> **Documento informativo no oficial.** No es una publicación de Dynatrace. El repositorio incluye fuentes, logos y fondos de marca: mantenerlo **privado**.
+> **Unofficial informational document.** This is not a Dynatrace publication. The repository contains brand fonts, logos and backgrounds, so keep it **private**.
 
-## Resultado
+## Output
 `build/guia-seguridad-es.pdf`, `build/guia-seguridad-en.pdf`, `build/guia-seguridad-pt.pdf`
 
-| Pág. | Contenido |
-|------|-----------|
-| 1 | Portada |
-| 2 | Qué es vulnerable, qué se ataca y qué está mal configurado (4 capas) |
-| 3 | Requisitos, Assist agentic y cómo se factura |
-| 4–5 | Vulnerabilidades: activación y priorización (Dynatrace Security Score) |
-| 6–7 | Ataques: activación (RAP) e investigación (Threats & Exploits) |
+| Page | Content |
+|------|---------|
+| 1 | Cover |
+| 2 | What is vulnerable, what is under attack and what is misconfigured (4 layers) |
+| 3 | Requirements, agentic Assist and how it is billed |
+| 4–5 | Vulnerabilities: enabling and prioritizing (Dynatrace Security Score) |
+| 6–7 | Attacks: enabling (RAP) and investigating (Threats & Exploits) |
 | 8 | Posture: Security Posture Management (KSPM) |
-| 9–10 | Dynatrace Assist: prompts y ejemplos |
-| 11 | Del finding a la acción: Workflows, Notebooks, Dashboards y plan de 30 días |
-| 12 | Más información |
+| 9–10 | Dynatrace Assist: prompts and examples |
+| 11 | From finding to action: Workflows, Notebooks, Dashboards and a 30-day plan |
+| 12 | More information |
 
-## Edición SDR (captación)
-Versión corta de 6 páginas, centrada en valor y sin pasos de configuración, pensada para compartir con prospects o en redes. Usa solo capturas sin IPs ni hostnames (`screenshots/sdr/`) y un pie de página reducido.
+## SDR edition (lead generation)
+A short, 6-page, value-focused version with no configuration steps, meant to be shared with prospects or on social media. It only uses screenshots without IPs or hostnames (`screenshots/sdr/`) and a reduced footer.
 
 `build/guia-sdr-es.pdf`, `build/guia-sdr-en.pdf`, `build/guia-sdr-pt.pdf`
 
 ```bash
-python3 build/assist_cards.py       # tarjetas de preguntas de Assist (screenshots/sdr/05.<lang>.png)
-python3 build/build.py sdr          # edición SDR, los tres idiomas
+python3 build/assist_cards.py       # Assist prompt cards (screenshots/sdr/05.<lang>.png)
+python3 build/build.py sdr          # SDR edition, all three languages
 ```
-Contenido en `content/sdr/<idioma>.md`; textos de apoyo (post de LinkedIn y mensaje corto) en `content/sdr/social-copy.md`. Antes de publicar en redes, validar con marketing.
+Content lives in `content/sdr/<lang>.md`; supporting copy (LinkedIn post and short message) is in `content/sdr/social-copy.md`. Get marketing approval before publishing on social media.
 
-## Estructura
+## Structure
 ```
-content/            Contenido por idioma (content/sdr/ = edición SDR) (es.md, en.md, pt.md) + índice de capturas y lista de verificación
-screenshots/        Capturas recortadas que se incrustan (originals/ = sin recortar)
-assets/             Fuentes DTFlow, logos y fondos (de la skill dt-slides)
-build/build.py      Genera HTML y PDF de los 3 idiomas
-build/assist_cards.py Genera las tarjetas de preguntas de Assist (edición SDR)
-build/infographic.py Genera la infografía del Dynatrace Security Score (screenshots/03.<lang>.png)
+content/                 Per-language content (es.md, en.md, pt.md; content/sdr/ = SDR edition),
+                         screenshot index and pre-distribution checklist
+screenshots/             Cropped screenshots that get embedded (originals/ = uncropped; sdr/ = SDR edition)
+assets/                  DTFlow fonts, logos and backgrounds (from the dt-slides skill)
+build/build.py           Builds the HTML and PDF files for the three languages
+build/infographic.py     Generates the Dynatrace Security Score infographic (screenshots/03.<lang>.png)
+build/assist_cards.py    Generates the Assist prompt cards (SDR edition)
 ```
 
-## Cómo construir
-Requisitos: Python 3.10+, `playwright` (con Chromium) y `pillow` (solo para recortar capturas).
+## How to build
+Requirements: Python 3.10+, `playwright` (with Chromium) and `pillow` (only needed to crop screenshots).
 
 ```bash
 pip install playwright pillow
 playwright install chromium
 
-python3 build/infographic.py        # solo si cambia la infografía 03
-python3 build/build.py              # los tres idiomas
-python3 build/build.py es           # solo uno
+python3 build/infographic.py        # only if the infographic (03) changes
+python3 build/build.py              # all three languages
+python3 build/build.py es           # a single language
 ```
-Los HTML intermedios (`build/*.html`) no se versionan.
+The intermediate HTML files (`build/*.html`) are not versioned.
 
-## Cómo editar
-- **Texto:** `content/<idioma>.md`. Cada página empieza con `## P<n> · nombre`; los campos son `**Etiqueta:** valor`. Los cambios se aplican siempre en los tres idiomas.
-- **Capturas:** `screenshots/NN.png`. Una captura por idioma (`NN.<lang>.png`) tiene prioridad. La 12 usa `12-1-<lang>.png` y `12-2-<lang>.png`. En el texto, `` `[CAPTURA NN]` `` / `` `[SCREENSHOT NN]` `` marca dónde va cada una; sin imagen se dibuja un placeholder.
-- **Páginas con imagen a tamaño natural:** 6, 7, 8, 10 y 11 (`nat` en `build.py`). Si añades texto, recorta la imagen para que el pie legal siga visible; tras cada cambio revisa que la última línea del pie no quede cortada.
+## How to edit
+- **Text:** `content/<lang>.md`. Each page starts with `## P<n> · name`; fields are `**Label:** value`. Always apply changes to all three languages.
+- **Screenshots:** `screenshots/NN.png`. A per-language file (`NN.<lang>.png`) takes precedence. Capture 12 uses `12-1-<lang>.png` and `12-2-<lang>.png`. In the text, `` `[CAPTURA NN]` `` / `` `[SCREENSHOT NN]` `` marks where each one goes; without an image a placeholder is drawn.
+- **Pages with natural-size images:** 6, 7, 8, 10 and 11 (`nat` in `build.py`). If you add text, crop the image so the legal footer stays visible, and after every change check that the last footer line is not cut off.
 
-## Criterios de redacción
-- Nombres de apps y de la UI tal como salen en la plataforma (*Settings*, *affected entities*, *Block*…), también en ES y PT.
-- Conceptos generales en el idioma del documento (inyección SQL, falsos positivos, remediación). «Librerías» en ES y «bibliotecas» en PT.
-- Dynatrace Security Score (DSS), no «Davis».
-- Colores de las cajas: rosa = consumo, azul verdoso = información, azul = buena práctica, morado = mensaje clave.
+## Writing conventions
+- Product and UI names exactly as they appear in the platform (*Settings*, *affected entities*, *Block*…), also in ES and PT.
+- General concepts in the language of the document (SQL injection, false positives, remediation). "Librerías" in ES and "bibliotecas" in PT.
+- Dynatrace Security Score (DSS), not "Davis".
+- Box colors: pink = consumption, teal = information, blue = best practice, purple = key message.
 
-## Antes de distribuir
-Ver `content/verificar-en-tenant.md` (puntos pendientes de verificar y nota sobre datos de las capturas).
+## Before distributing
+See `content/verify-in-tenant.md` (items still to verify, and a note on the screenshot data).

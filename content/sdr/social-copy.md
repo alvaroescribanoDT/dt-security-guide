@@ -1,6 +1,6 @@
-# Textos de apoyo para SDR (no forman parte del PDF)
+# Supporting copy for SDRs (not part of the PDF)
 
-Sugerencias de mensaje para acompañar la guía. Adáptalos a tu voz y a tu prospecto, y valida con marketing las políticas de publicación en redes de tu región antes de publicar. Añade tú tu contacto o enlace de reunión.
+Suggested messages to accompany the guide, written in each language of the guide. Adapt them to your voice and your prospect, and check your region's social media policy with marketing before posting. Add your own contact or meeting link.
 
 ## Español
 
