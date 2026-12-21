@@ -8,7 +8,7 @@ As capacidades descritas são cobradas por consumo no Dynatrace Platform Subscri
 ---
 
 ## P1 · Capa
-**Título:** Segurança com contexto: o que realmente afeta você
+**Título:** Proteja o seu negócio com a Dynatrace
 **Subtítulo:** Como usar os dados que a Dynatrace já tem do seu ambiente para saber o que é vulnerável, o que está sendo atacado e o que está mal configurado
 **Aviso:** Documento informativo não oficial
 
@@ -56,10 +56,10 @@ As capacidades descritas são cobradas por consumo no Dynatrace Platform Subscri
 **Título:** Pergunte aos seus dados e automatize a resposta
 **Texto:** Com o **Dynatrace Assist** você consulta em linguagem natural o que os apps de segurança enxergam e também seus logs, traces e métricas. Ele gera e explica a consulta DQL para que você a verifique antes de agir.
 **Para que serve:**
-- **Investigar mais rápido:** picos de tráfego, varredura de endpoints, força bruta, dados sensíveis em logs ou indicadores de comprometimento, sem escrever a consulta à mão. `[CAPTURA 05]`
-- **Do finding à ação:** salve a consulta em um *Notebook* e automatize avisos com *Workflows*.
-**Mensagem-chave:** Da pergunta ao aviso automático
-**Fórmula:** Pergunta + Consulta DQL + Notebook = Aviso automático
+- **Investigar mais rápido:** picos de tráfego, varredura de endpoints, força bruta, dados sensíveis em logs ou indicadores de comprometimento, sem escrever a consulta à mão. `[CAPTURA 05]` `[CAPTURA 12]`
+- **Do finding à ação:** salve a consulta em um *Notebook* e automatize os avisos com um *Workflow*, que executa a consulta e notifica por Slack ou e-mail.
+**Mensagem-chave:** Da pergunta ao aviso, com Workflows
+**Fórmula:** Pergunta + Consulta DQL + Workflow = Aviso automático
 
 ---
 

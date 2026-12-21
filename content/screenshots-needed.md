@@ -19,4 +19,4 @@ Format: PNG, light theme, demo tenant with no customer data. File name: `NN.png`
 | 13 | P11 | Workflow: *Security Association Agent* template | ✅ |
 | 14 | P11 | *Vulnerability risk exposure* dashboard (Ready-made) | ✅ |
 
-The SDR edition uses its own set in `screenshots/sdr/` (01 infographic, 02 prioritization, 03 detection findings chart, 04 posture overview, 05 Assist prompt cards), chosen so they contain no IPs or internal hostnames.
+The SDR edition uses its own set in `screenshots/sdr/` (01 infographic, 02 prioritization, 03 detection findings chart, 04 posture overview, 05 Assist prompt cards, 12 two Assist conversations side by side), chosen so they contain no IPs or internal hostnames.

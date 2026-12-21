@@ -160,7 +160,7 @@ def render_shot(num, lang, hints):
             if p.exists():
                 figs.append(f'<figure class="shot"><img src="{b64(str(p), "image/png")}" alt=""></figure>')
         if figs:
-            return "".join(figs)
+            return '<div class="duo">' + "".join(figs) + "</div>" if EDITION == "sdr" else "".join(figs)
     found = sorted(glob.glob(str(SHOTS / f"{num}.{lang}.*"))) or sorted(glob.glob(str(SHOTS / f"{num}[-_.]*")))
     found = [x for x in found if not re.search(r"/\d+\.(es|en|pt)\.", x) or f".{lang}." in x]
     if found:
@@ -408,6 +408,7 @@ footer{margin:0 -16mm;padding:3.2mm 16mm 4.5mm;border-top:1px solid #E5E7EB;disp
 .box.purple{border-color:#5E28E5;background:#F4F0FE}.box.purple .ci{background:#5E28E5}
 .dense td{padding:1.1mm 3mm;font-size:8.8pt}.dense th{padding:1.5mm 3mm}.dense{margin-bottom:2.5mm}
 .boxrow{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-bottom:3mm}.boxrow .box{margin:0;font-size:8.8pt;padding:2.2mm 3mm}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.duo .shot img{height:auto}
 .shots.nat{flex:0 0 auto;grid-auto-rows:auto;align-content:start}.shots.nat .shot{min-height:auto}.shots.nat .shot img{height:auto}
 /* pages without screenshots: use the space */
 .nos .content{font-size:11.6pt;line-height:1.5}

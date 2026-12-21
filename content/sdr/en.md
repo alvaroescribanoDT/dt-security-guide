@@ -8,7 +8,7 @@ The capabilities described are billed by consumption under the Dynatrace Platfor
 ---
 
 ## P1 · Cover
-**Title:** Security with context: what really affects you
+**Title:** Protect your business with Dynatrace
 **Subtitle:** How to use the data Dynatrace already has about your environment to know what is vulnerable, what is under attack and what is misconfigured
 **Notice:** Unofficial informational document
 
@@ -56,10 +56,10 @@ The capabilities described are billed by consumption under the Dynatrace Platfor
 **Headline:** Ask your data and automate the response
 **Text:** With **Dynatrace Assist** you can query in natural language what the security apps see, and also your logs, traces and metrics. It generates and explains the DQL query so you can verify it before acting.
 **What it is for:**
-- **Investigate faster:** traffic spikes, endpoint scanning, brute force, sensitive data in logs or indicators of compromise, without writing the query by hand. `[SCREENSHOT 05]`
-- **Go from finding to action:** save the query in a *Notebook* and automate alerts with *Workflows*.
-**Key message:** From question to automated alert
-**Formula:** Question + DQL query + Notebook = Automated alert
+- **Investigate faster:** traffic spikes, endpoint scanning, brute force, sensitive data in logs or indicators of compromise, without writing the query by hand. `[SCREENSHOT 05]` `[SCREENSHOT 12]`
+- **Go from finding to action:** save the query in a *Notebook* and automate alerts with a *Workflow*, which runs the query and notifies via Slack or email.
+**Key message:** From question to alert, with Workflows
+**Formula:** Question + DQL query + Workflow = Automated alert
 
 ---
 

@@ -21,7 +21,7 @@ Content was written from the public documentation (docs.dynatrace.com) and from 
 | 15 | SDR edition: marketing approval for publishing on social media | Pending |
 
 ## Screenshot data
-All screenshots come from a demo tenant (the *unguard* application). The full guide's screenshots contain private IPs, internal hostnames (`*.ec2.internal`, `eks-live`) and public scanner IPs; review before distributing outside the company. The SDR edition uses screenshots without them.
+All screenshots come from a demo tenant (the *unguard* application). The full guide's screenshots contain private IPs, internal hostnames (`*.ec2.internal`, `eks-live`) and public scanner IPs; review before distributing outside the company. The SDR edition avoids them except for the two Assist screenshots on page 5, which show demo-tenant names (*unguard-*, `eks-live`) and public scanner IPs; blur them if the guide is going to be posted publicly.
 
 ## Possible out-of-scope modules
 | Module | When to include it |

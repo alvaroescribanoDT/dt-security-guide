@@ -50,9 +50,9 @@ def page(t):
         cards += (f'<div class="card" style="border-top-color:{c}"><div class="cat" style="color:{c}">{t["cat"][k]}</div>'
                   f'<div class="q">“{q}”</div></div>')
     return f"""<html><head><meta charset="utf-8"><style>{font_face()}
-*{{box-sizing:border-box}}body{{margin:0;width:2000px;height:700px;background:#fff;font-family:'DTFlow',Arial,sans-serif;color:#1A2440;overflow:hidden}}
+*{{box-sizing:border-box}}body{{margin:0;width:2000px;height:680px;background:#fff;font-family:'DTFlow',Arial,sans-serif;color:#1A2440;overflow:hidden}}
 .grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:10px 10px}}
-.card{{border:3px solid #E5E7EB;border-top:12px solid #1966FF;border-radius:22px;padding:30px 34px 34px;background:#F9FAFB;min-height:310px}}
+.card{{border:3px solid #E5E7EB;border-top:12px solid #1966FF;border-radius:22px;padding:30px 34px 34px;background:#F9FAFB;min-height:262px}}
 .cat{{font-size:28px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:18px}}
 .q{{font-size:41px;font-weight:300;line-height:1.28}}
 </style></head><body><div class="grid">{cards}</div></body></html>"""
@@ -64,7 +64,7 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         br = pw.chromium.launch()
         for lang, t in T.items():
-            pg = br.new_page(viewport={"width": 2000, "height": 700})
+            pg = br.new_page(viewport={"width": 2000, "height": 680})
             pg.set_content(page(t))
             pg.wait_for_timeout(300)
             pg.screenshot(path=str(out_dir / f"05.{lang}.png"))
